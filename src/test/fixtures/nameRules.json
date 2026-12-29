@@ -1,0 +1,224 @@
+{
+ "about": "Made-up names. Same examples as tests/fixtures/nameRules.json in the backend; keep both the same.",
+ "people": [
+  {
+   "first_name": "JUAN",
+   "middle_name": null,
+   "last_name": "DELA CRUZ",
+   "suffix": "JR."
+  },
+  {
+   "first_name": "ANA",
+   "middle_name": "LOPEZ",
+   "last_name": "PEÑA",
+   "suffix": null
+  },
+  {
+   "first_name": "ANA",
+   "middle_name": null,
+   "last_name": "O’BRIEN",
+   "suffix": null
+  },
+  {
+   "first_name": "ANNE-MARIE",
+   "middle_name": null,
+   "last_name": "SANTOS",
+   "suffix": null
+  },
+  {
+   "first_name": "MA. TERESA",
+   "middle_name": null,
+   "last_name": "REYES",
+   "suffix": null
+  },
+  {
+   "first_name": "José",
+   "middle_name": null,
+   "last_name": "De La Cruz",
+   "suffix": null
+  },
+  {
+   "first_name": "SANTA",
+   "middle_name": null,
+   "last_name": "STA. ANA",
+   "suffix": null
+  }
+ ],
+ "search": [
+  {
+   "query": "Juan Dela Cruz",
+   "found": [
+    0
+   ]
+  },
+  {
+   "query": "juan  dela cruz",
+   "found": [
+    0
+   ]
+  },
+  {
+   "query": "Dela Cruz Juan",
+   "found": [
+    0
+   ]
+  },
+  {
+   "query": "Dela Cruz, Juan",
+   "found": [
+    0
+   ]
+  },
+  {
+   "query": "JUAN DELA CRUZ JR",
+   "found": [
+    0
+   ]
+  },
+  {
+   "query": "juan dela cruz jr.",
+   "found": [
+    0
+   ]
+  },
+  {
+   "query": "de la cruz",
+   "found": [
+    0,
+    5
+   ]
+  },
+  {
+   "query": "dela cruz",
+   "found": [
+    0,
+    5
+   ]
+  },
+  {
+   "query": "delacruz",
+   "found": [
+    0,
+    5
+   ]
+  },
+  {
+   "query": "peña",
+   "found": [
+    1
+   ]
+  },
+  {
+   "query": "PENA",
+   "found": [
+    1
+   ]
+  },
+  {
+   "query": "peña",
+   "found": [
+    1
+   ]
+  },
+  {
+   "query": "ana peña",
+   "found": [
+    1
+   ]
+  },
+  {
+   "query": "O'Brien",
+   "found": [
+    2
+   ]
+  },
+  {
+   "query": "o’brien",
+   "found": [
+    2
+   ]
+  },
+  {
+   "query": "OBrien",
+   "found": [
+    2
+   ]
+  },
+  {
+   "query": "Anne Marie",
+   "found": [
+    3
+   ]
+  },
+  {
+   "query": "anne–marie",
+   "found": [
+    3
+   ]
+  },
+  {
+   "query": "annemarie",
+   "found": [
+    3
+   ]
+  },
+  {
+   "query": "ma teresa",
+   "found": [
+    4
+   ]
+  },
+  {
+   "query": "Ma. Teresa",
+   "found": [
+    4
+   ]
+  },
+  {
+   "query": "maria teresa",
+   "found": [
+    4
+   ]
+  },
+  {
+   "query": "jose",
+   "found": [
+    5
+   ]
+  },
+  {
+   "query": "José",
+   "found": [
+    5
+   ]
+  },
+  {
+   "query": "santa ana",
+   "found": [
+    6
+   ]
+  },
+  {
+   "query": "sta. ana",
+   "found": [
+    6
+   ]
+  },
+  {
+   "query": "Marie Reyes",
+   "found": []
+  },
+  {
+   "query": "%",
+   "found": []
+  },
+  {
+   "query": "_",
+   "found": []
+  },
+  {
+   "query": "'",
+   "found": []
+  }
+ ]
+}

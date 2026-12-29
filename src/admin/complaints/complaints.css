@@ -1,0 +1,47 @@
+/* Complaints. Inside .admin-shell only. */
+.admin-shell {
+  & .adm-inbox { display: grid; grid-template-columns: minmax(0, 370px) minmax(0, 1fr); min-height: 540px; overflow: hidden; border: 1px solid var(--line); border-radius: 20px; }
+  & .adm-inlist { max-height: 780px; overflow: auto; border-right: 1px solid var(--line); }
+  & .adm-inlist li > button { display: grid; gap: 4px; width: 100%; padding: 14px 16px; border-bottom: 1px solid var(--line); text-align: start; }
+  & .adm-inlist li > button:hover { background: var(--soft); }
+  & .adm-inlist li > button:focus-visible { outline-offset: -4px; }
+  & .adm-inlist li > button[aria-current] { background: var(--gold-soft); }
+  & .adm-inlist .adm-pill { justify-self: start; }
+  & .adm-inlist .adm-between { flex-wrap: nowrap; min-width: 0; }
+  & .adm-inlist .adm-between > * { flex: none; }
+  & .adm-inlist .adm-between > :first-child { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  & .adm-inlist .adm-infoot > :first-child { flex: none; }
+  & .adm-inlist .adm-infoot > :last-child { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  & .adm-inmore { padding: 12px 16px; }
+  & .adm-inmore .adm-btn { width: 100%; }
+  & .adm-indetail { display: grid; align-content: start; gap: 20px; min-width: 0; padding: 22px; scroll-margin-top: 80px; }
+  & .adm-indetail:focus { outline: 0; }
+  & .adm-inback { display: none; }
+
+  & .adm-steps { display: flex; }
+  & .adm-steps li { position: relative; flex: 1; padding: 24px 8px 0 0; color: var(--mut); font-size: 14px; }
+  & .adm-steps li::before { content: ''; position: absolute; top: 3px; left: 0; z-index: 1; width: 14px; height: 14px; border-radius: 50%; background: var(--line); }
+  & .adm-steps li::after { content: ''; position: absolute; top: 9px; right: 0; left: 0; height: 3px; background: var(--line); }
+  & .adm-steps li:last-child { flex: 0 1 auto; padding-right: 0; }
+  & .adm-steps li:last-child::after { display: none; }
+  & .adm-steps [data-done] { color: var(--ink); font-weight: 600; }
+  & .adm-steps [data-done]::before, & .adm-steps [data-passed]::after { background: var(--gold); }
+
+  & .adm-bub { max-width: 56ch; padding: 13px 16px; border-radius: 16px 16px 16px 4px; background: var(--soft); overflow-wrap: anywhere; white-space: pre-wrap; }
+  & .adm-bub-us { margin-inline-start: auto; border-radius: 16px 16px 4px; background: var(--blue-soft); }
+  & .adm-bub small { display: flex; flex-wrap: wrap; align-items: center; gap: 0 14px; margin-top: 4px; color: var(--mut); font-size: 14px; }
+  & .adm-dlg .adm-bub { max-height: 40dvh; margin-bottom: 14px; overflow: auto; }
+  & .adm-proof { display: block; margin-top: 10px; color: var(--mut); font-size: 15px; }
+  & button.adm-proof { overflow: hidden; border-radius: 12px; cursor: zoom-in; }
+  & button.adm-proof img { display: block; max-width: 100%; max-height: 260px; }
+  & .adm-proofbig { display: block; max-width: 100%; max-height: calc(100dvh - 160px); margin: auto; border-radius: 12px; }
+  & .adm-other { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding-top: 16px; border-top: 1px solid var(--line); }
+
+  @media (max-width: 820px) {
+    & .adm-inbox { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+    & .adm-inlist { max-height: none; border-right: 0; }
+    & .adm-indetail { padding: 16px; }
+    & .adm-inbox:not([data-open]) .adm-indetail, & .adm-inbox[data-open] .adm-inlist { display: none; }
+    & .adm-inback { display: inline-flex; justify-self: start; }
+  }
+}

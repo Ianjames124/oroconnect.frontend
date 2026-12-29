@@ -1,0 +1,3 @@
+# Serve the single-page app for every path (BrowserRouter). Netlify and Cloudflare Pages read this file.
+# Vercel and other hosts need their own equivalent rule (see docs/LOCAL_DEPLOYMENT_PREP.md).
+/*    /index.html   200

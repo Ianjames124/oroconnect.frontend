@@ -1,0 +1,32 @@
+.admin-shell {
+  & .adm-bars { display: grid; gap: 11px; }
+  & .adm-bars li { display: grid; grid-template-columns: minmax(90px, 150px) minmax(0, 1fr) auto; align-items: center; gap: 12px; font-size: 15px; }
+  & .adm-barfill { display: block; height: 16px; min-width: 3px; border-radius: 0 5px 5px 0; animation: adm-grow .7s var(--ease); }
+  & .adm-bars b { font-weight: 600; }
+  & .adm-chart { transition: opacity .2s; }
+  & .adm-chart[aria-busy] { opacity: .5; }
+  & .adm-legend { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 8px; }
+  & .adm-legendkey { display: flex; align-items: center; gap: 7px; min-height: 44px; padding: 0 9px; border-radius: 10px; font-size: 15px; }
+  & .adm-legendkey:hover { background: var(--soft); }
+  & .adm-legendkey i { width: 14px; height: 14px; border-radius: 4px; }
+  & .adm-legendkey[aria-pressed='false'] { color: var(--mut); text-decoration: line-through; }
+  & .adm-legendkey[aria-pressed='false'] i { opacity: .25; }
+  & .adm-plot { position: relative; }
+  & .adm-lines { display: block; width: 100%; overflow: visible; touch-action: pan-y; }
+  & .adm-lines text { fill: var(--mut); font: 13px var(--text); }
+  & .adm-line { fill: none; stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; stroke-dasharray: 1; animation: adm-draw .4s var(--ease); }
+  & .adm-tip { position: absolute; top: 16px; z-index: 2; max-width: 240px; padding: 9px 12px; border: 1px solid #ffffff2a; border-radius: 11px; background: #141c38; color: #fff; font-size: 14px; pointer-events: none; white-space: nowrap; }
+  & .adm-tip div { display: flex; align-items: center; gap: 8px; }
+  & .adm-tip i { width: 14px; height: 3px; border-radius: 2px; }
+  & .adm-tip b { min-width: 1.4em; font-weight: 700; }
+  & .adm-details summary { display: inline-flex; align-items: center; min-height: 44px; color: var(--mut); font-size: 15px; cursor: pointer; }
+  & .adm-details summary:focus-visible { outline: 3px solid var(--btn); outline-offset: 2px; }
+  & .adm-tbl { width: 100%; max-width: 640px; border-collapse: collapse; font-size: 15px; font-variant-numeric: tabular-nums; }
+  & .adm-tbl :is(th, td) { padding: 7px 10px 7px 0; border-bottom: 1px solid var(--line); font-weight: 400; text-align: end; }
+  & .adm-tbl thead th { color: var(--mut); font-size: 14px; }
+  & .adm-tbl tr > :first-child { text-align: start; }
+}
+
+@keyframes adm-draw { from { stroke-dashoffset: 1; } }
+
+@keyframes adm-grow { from { width: 0; } }

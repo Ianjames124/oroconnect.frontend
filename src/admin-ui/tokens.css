@@ -1,0 +1,89 @@
+/*
+ * OroConnect admin design tokens.
+ *
+ * Everything is set on .admin-shell, never on :root, so the public landing and
+ * download pages keep their own colours and type even after this file has loaded.
+ * Dark mode is chosen in JavaScript (see useTheme.js) and set as data-theme.
+ */
+@font-face { font-family: 'Gabarito'; font-weight: 500 700; font-display: swap; src: url('./fonts/gabarito-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Gabarito'; font-weight: 500 700; font-display: swap; src: url('./fonts/gabarito-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Reddit Sans'; font-weight: 400 700; font-display: swap; src: url('./fonts/reddit-sans-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Reddit Sans'; font-weight: 400 700; font-display: swap; src: url('./fonts/reddit-sans-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+.admin-shell {
+  color-scheme: light;
+  --bg: #ffffff;
+  --ink: #141c38;
+  --mut: #555e7a;
+  --line: #dcdfe8;
+  --field: #858ca3; /* 3:1 on white and on --soft, so every field has a visible edge */
+  --soft: #f4f4f1;
+  --gold: #f6b92c;
+  --gold-hover: #ffcb52;
+  --gold-soft: #fdeec4;
+  --gold-ink: #7a5200;
+  --on-gold: #141c38;
+  --rail: #f6b92c;
+  --rail-ink: #141c38;
+  --rail-hover: #0000001a;
+  --rail-on: #141c38;
+  --rail-on-ink: #ffffff;
+  --rail-count: #ffffff;
+  --rail-count-ink: #141c38;
+  --blue: #2145c4;
+  --blue-soft: #e6ebfd;
+  --btn: #1f3fb4;
+  --btn-hover: #17318f;
+  --red: #b9261c;
+  --red-soft: #fce5e2;
+  --ok: #17693f;
+  --ok-soft: #dff3e6;
+  --pick: #141c38;
+  --pick-ink: #ffffff;
+  --switch-off: #858ca3;
+  --c1: #c98500;
+  --c2: #2145c4;
+  --c3: #cf2f24;
+  --c4: #2f8f5b;
+  --c5: #7a4fc0;
+  --night: #141c38;
+}
+
+.admin-shell {
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  --head: 'Gabarito', 'Reddit Sans', system-ui, sans-serif;
+  --text: 'Reddit Sans', system-ui, sans-serif;
+}
+
+.admin-shell[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0e1424;
+  --ink: #eef1fa;
+  --mut: #a9b2cd;
+  --line: #2a3453;
+  --field: #64709c;
+  --soft: #18203a;
+  --gold-soft: #3b3013;
+  --gold-ink: #f7cf6d;
+  --rail: #0a0f1d;
+  --rail-ink: #f6d27a;
+  --rail-hover: #ffffff14;
+  --rail-on: #f6b92c;
+  --rail-on-ink: #141c38;
+  --rail-count: #2b3558;
+  --rail-count-ink: #ffffff;
+  --blue: #8fa8ff;
+  --blue-soft: #1f2c5c;
+  --btn: #4a6bea;
+  --btn-hover: #5f7df0;
+  --red: #ff938a;
+  --red-soft: #471d1d;
+  --ok: #79d6a4;
+  --ok-soft: #153a29;
+  --pick: #eef1fa;
+  --pick-ink: #141c38;
+  --switch-off: #64709c;
+  --c2: #4f74ee;
+  --c3: #e0483c;
+  --c5: #a873e0;
+}
