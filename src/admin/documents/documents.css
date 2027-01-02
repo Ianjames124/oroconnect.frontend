@@ -36,7 +36,6 @@
   & .adm-certwrap .adm-note { width: 100%; }
   & .adm-paper { justify-content: center; }
   & .adm-pdf { width: 100%; height: 70vh; }
-  & .adm-svgdoc { display: block; width: min(724px, 100%); margin: auto; aspect-ratio: 1448 / 2046; background: #fff; }
 
   /* The paper is always white with black ink, also in the dark theme. */
   & .adm-cert { position: relative; align-self: start; min-width: 0; padding: 8%; overflow: hidden; border-radius: 6px; background: #fff; color: #1a1a1a; font: 14px/1.6 Georgia, 'Times New Roman', serif; aspect-ratio: 210 / 270; container-type: inline-size; box-shadow: 0 14px 40px -14px #0a103066, 0 0 0 1px #0a10301f; }

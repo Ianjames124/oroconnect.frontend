@@ -31,7 +31,6 @@ function Steps({ status }) {
 /** The real PDF, made by the server from the official form. */
 function Paper({ request, kind }) {
   const pdf = useDocumentBlob(`/admin/document-request/${request.id}/${kind}-pdf`, 'application/pdf', 'PDF unavailable')
-  const image = useDocumentBlob(`/admin/document-request/${request.id}/clearance-preview`, 'image/svg+xml', 'Preview unavailable')
   const print = async () => {
     const url = pdf.url || await pdf.generate()
     if (pdf.owns(url)) window.open(url, '_blank', 'noopener,noreferrer')
@@ -39,16 +38,10 @@ function Paper({ request, kind }) {
   return (
     <>
       <div className="adm-row adm-paper">
-        {kind === 'clearance' ? <Button variant="soft" busy={image.loading} onClick={image.generate}>{image.loading ? 'Making the preview' : 'Preview clearance'}</Button> : null}
         <Button variant="soft" icon="doc" busy={pdf.loading} onClick={pdf.generate}>{pdf.loading ? 'Making the PDF' : 'Preview PDF'}</Button>
         <Button variant="soft" disabled={pdf.loading} onClick={print}>Print</Button>
       </div>
-      {image.error || pdf.error ? <Note tone="x" icon="alert" role="alert">{pdf.error || image.error}</Note> : null}
-      {image.url ? (
-        <Dialog wide title="Barangay Clearance preview" onClose={image.clear}>
-          <object className="adm-svgdoc" data={image.url} type="image/svg+xml" aria-label="Barangay Clearance preview"><img src={image.url} alt="Barangay Clearance preview" /></object>
-        </Dialog>
-      ) : null}
+      {pdf.error ? <Note tone="x" icon="alert" role="alert">{pdf.error}</Note> : null}
       {pdf.url ? (
         <Dialog wide title={`${request.document_type} PDF`} onClose={pdf.clear} footer={(
           <>

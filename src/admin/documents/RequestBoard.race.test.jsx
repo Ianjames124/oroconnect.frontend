@@ -229,9 +229,9 @@ describe('each opened request owns its PDF', () => {
     expect(pending.map(({ url }) => url)).toEqual(Array(2).fill('/admin/document-request/101/clearance-pdf'))
   }
 
-  it('discards the PDF, print and preview of a request that was closed, also when it is opened again', async () => {
+  it('discards the PDF and print of a request that was closed, also when it is opened again', async () => {
     await mount()
-    for (const name of ['Preview PDF', 'Print', 'Preview clearance']) {
+    for (const name of ['Preview PDF', 'Print']) {
       await open(101)
       fireEvent.click(drawer(101).getByRole('button', { name }))
       close(101)
@@ -251,7 +251,6 @@ describe('each opened request owns its PDF', () => {
     fireEvent.click(drawer(101).getByRole('button', { name: 'Preview PDF' }))
     close(101)
     await open(202)
-    expect(drawer(202).queryByRole('button', { name: 'Preview clearance' })).toBeNull()
     fireEvent.click(drawer(202).getByRole('button', { name: 'Preview PDF' }))
     expect(pending.map(({ url }) => url)).toEqual(['/admin/document-request/101/clearance-pdf', '/admin/document-request/202/certification-pdf'])
     await fail(pending[0])
@@ -313,8 +312,9 @@ describe('each opened request owns its PDF', () => {
   it('prints only the PDF of the open request, and releases every document it made', async () => {
     const view = await mount()
     await open(101)
-    fireEvent.click(drawer(101).getByRole('button', { name: 'Preview clearance' }))
-    await settle(pending[0], pdf('svg', 'image/svg+xml'))
+    fireEvent.click(drawer(101).getByRole('button', { name: 'Preview PDF' }))
+    await settle(pending[0])
+    fireEvent.click(within(screen.getByRole('dialog', { name: `${CLEARANCE} PDF` })).getByRole('button', { name: 'Close' }))
     fireEvent.click(drawer(101).getByRole('button', { name: 'Print' }))
     await settle(pending[1])
     expect(window.open).toHaveBeenCalledExactlyOnceWith('blob:document-2', '_blank', 'noopener,noreferrer')

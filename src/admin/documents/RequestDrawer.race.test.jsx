@@ -55,7 +55,7 @@ it('shows the purpose of an old request as it was written, and no preview for a 
   await mount({ status: 'released', document_type: 'Barangay Clearance', purpose: 'Legacy free text purpose' })
   expect(screen.getByText('Legacy free text purpose')).toBeTruthy()
   expect(screen.queryByRole('region', { name: /^Preview of/ })).toBeNull()
-  expect(screen.getByRole('button', { name: 'Preview clearance' })).toBeTruthy()
+  expect(screen.getByRole('button', { name: 'Preview PDF' })).toBeTruthy()
 })
 
 it('shows who, how and the business of a clearance, and the reason of a rejection', async () => {
